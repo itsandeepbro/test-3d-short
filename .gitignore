@@ -1,0 +1,6 @@
+node_modules/
+out/
+raw_render.mp4
+final_3d_short.mp4
+voice.mp3
+.DS_Store

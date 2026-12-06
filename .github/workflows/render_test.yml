@@ -1,0 +1,68 @@
+name: Render 3D Test Short
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --upgrade pip
+          python3 -m pip install edge-tts
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Ensure Remotion Chromium browser
+        run: npx remotion browser ensure
+
+      - name: Generate script, voiceover, and shot timings
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 generate_test_short.py
+
+      - name: Render 1440x2560 vertical Short with Remotion
+        run: |
+          npx remotion render src/index.ts BridgeShort raw_render.mp4 \
+            --codec h264 \
+            --crf 16 \
+            --scale 1.33333333 \
+            --gl=angle
+
+      - name: Mux and normalize audio with FFmpeg
+        run: |
+          ffmpeg -y -i raw_render.mp4 -i voice.mp3 \
+            -map 0:v:0 -map 1:a:0 \
+            -af "loudnorm=I=-14:TP=-1.5:LRA=11" \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
+            -c:a aac -b:a 192k -movflags +faststart \
+            -shortest final_3d_short.mp4
+
+      - name: Upload final_3d_short.mp4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-3d-short
+          path: final_3d_short.mp4
+          retention-days: 14

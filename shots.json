@@ -1,0 +1,25 @@
+{
+  "title": "The 2,000-Year-Old Computer Found Underwater",
+  "narration": "In nineteen-oh-one, sponge divers off a tiny Greek island pulled a lump of corroded bronze from a Roman shipwreck. At first, nobody cared. It looked like a worthless rock. Then, it split open, revealing thirty interlocking bronze gears cut with impossible precision. Scientists realized this wasn't jewelry or art. It was the Antikythera Mechanism, a two-thousand-year-old analog computer. By turning a single hand crank, ancient Greeks could predict solar eclipses, track the moon's irregular orbit, and even count down to the Olympic Games decades in advance. Nothing this complex would be built again for over a thousand years. How did ancient engineers master differential gearing centuries before clocks existed, and why did the secret vanish beneath the sea?",
+  "duration_seconds": 45.0,
+  "fps": 30,
+  "total_frames": 1350,
+  "timestamps": [],
+  "shots": [
+    { "id": 1, "a": 0, "b": 87, "light": "day", "crowd": "march" },
+    { "id": 2, "a": 87, "b": 189, "light": "day", "crowd": "march", "towns": true },
+    { "id": 3, "a": 189, "b": 296, "light": "day", "crowd": "march" },
+    { "id": 4, "a": 296, "b": 356, "light": "day", "crowd": "march" },
+    { "id": 5, "a": 356, "b": 429, "light": "day", "crowd": "march" },
+    { "id": 6, "a": 429, "b": 549, "light": "day", "crowd": "march" },
+    { "id": 7, "a": 549, "b": 658, "light": "day", "crowd": "march" },
+    { "id": 8, "a": 658, "b": 756, "light": "day", "crowd": "fall" },
+    { "id": 9, "a": 756, "b": 808, "light": "day", "crowd": "water" },
+    { "id": 10, "a": 808, "b": 869, "light": "day", "crowd": "water" },
+    { "id": 11, "a": 869, "b": 941, "light": "golden", "crowd": "none" },
+    { "id": 12, "a": 941, "b": 1080, "light": "golden", "crowd": "none" },
+    { "id": 13, "a": 1080, "b": 1157, "light": "golden", "crowd": "march" },
+    { "id": 14, "a": 1157, "b": 1242, "light": "day", "crowd": "bank" },
+    { "id": 15, "a": 1242, "b": 1350, "light": "day", "crowd": "tourists", "towns": true }
+  ]
+}
