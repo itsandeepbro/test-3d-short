@@ -21,7 +21,7 @@ let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
     const loader = new GLTFLoader();
-    kitP = Promise.resolve([]) as Kit);
+    kitP = Promise.resolve([] as unknown as Kit);
   }
   return kitP;
 };
