@@ -48,7 +48,7 @@ jobs:
           npx remotion render src/index.ts BridgeShort raw_render.mp4 \
             --codec h264 \
             --crf 16 \
-            --scale 1.33333333 \
+            --scale 1.5 \
             --gl=angle
 
       - name: Mux and normalize audio with FFmpeg
